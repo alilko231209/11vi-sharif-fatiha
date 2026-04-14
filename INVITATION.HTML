@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>11vi Sharif Fatiha Invitation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1f14 50%, #0f0f0f 100%);
+            color: #f5f5f5;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Islamic Pattern Overlay */
+        .pattern-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(0, 153, 76, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.02) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(0, 153, 76, 0.01) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Lock Screen */
+        .lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #000000 0%, #162813 50%, #000000 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .lock-icon {
+            font-size: 8rem;
+            color: #FFD700;
+            text-shadow: 0 0 30px #FFD700, 0 0 60px #FFD700;
+            animation: glowPulse 2s ease-in-out infinite alternate;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lock-icon:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 40px #FFD700, 0 0 80px #FFD700;
+        }
+
+        .lock-text {
+            font-size: 1.5rem;
+            color: #e0e0e0;
+            letter-spacing: 2px;
+            font-weight: 300;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        @keyframes glowPulse {
+            from { filter: drop-shadow(0 0 20px #FFD700); }
+            to { filter: drop-shadow(0 0 40px #FFD700); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Unlock Animation */
+        .lock-screen.unlock {
+            opacity: 0;
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Main Content */
+        .main-content {
+            position: relative;
+            z-index: 10;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .main-content.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .bismillah {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: #FFD700;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .main-title {
+            font-size: clamp(2rem, 6vw, 4rem);
+            background: linear-gradient(45deg, #FFD700, #FFA500, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        /* Invitation Details */
+        .invitation-details {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section {
+            background: rgba(10, 15, 10, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #FFD700, #00994C, #FFD700);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .section:hover::before {
+            transform: scaleX(1);
+        }
+
+        .section:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(255, 215, 0, 0.2);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #FFD700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-content {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #e0e0e0;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        /* Address Section */
+        .address-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .address-item {
+            background: rgba(0, 153, 76, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid #00994C;
+            transition: all 0.3s ease;
+        }
+
+        .address-item:hover {
+            background: rgba(0, 153, 76, 0.2);
+            transform: translateX(10px);
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .dua {
+            font-family: 'Amiri', serif;
+            font-size: 1.3rem;
+            color: #e0e0e0;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 1rem;
+                min-height: 80vh;
+            }
+            
+            .section {
+                padding: 2rem 1.5rem;
+                margin-bottom: 2rem;
+            }
+            
+            .lock-icon {
+                font-size: 5rem;
+            }
+            
+            .lock-text {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Staggered Animations */
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <!-- Islamic Pattern Overlay -->
+    <div class="pattern-overlay"></div>
+
+    <!-- Lock Screen -->
+    <div class="lock-screen" id="lockScreen">
+        <div class="lock-icon" id="lockIcon">
+            <i class="fas fa-lock"></i>
+        </div>
+        <div class="lock-text">Tap to Open</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <h1 class="main-title">11vi Sharif Fatiha Invitation</h1>
+        </section>
+
+        <!-- Invitation Details -->
+        <div class="invitation-details">
+            <div class="section stagger-1">
+                <h2 class="section-title">
+                    <i class="fas fa-mosque"></i>
+                    Invitation
+                </h2>
+                <div class="section-content">
+                    You are cordially invited to attend the <strong>11vi Sharif Fatiha</strong> ceremony. 
+                    Join us in remembrance and prayers as we seek Allah's mercy and blessings.
+                    <br><br>
+                    <em>"Indeed, your Lord is Allah, who created the heavens and the earth in six days and then established Himself above the Throne."</em><br>
+                    <small>— Quran 7:54</small>
+                </div>
+            </div>
+
+            <div class="section stagger-2">
+                <h2 class="section-title">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Venue
+                </h2>
+                <div class="section-content">
+                    <div class="address-grid">
+                        <div class="address-item">
+                            <strong>Plot No. 350</strong>
+                        </div>
+                        <div class="address-item">
+                            <strong>Vansh Bahadur Yadav Nagar</strong>
+                        </div>
+                        <div class="address-item">
+                            <strong>Lolai, Chinhat</strong>
+                        </div>
+                        <div class="address-item">
+                            <strong>Lucknow</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section stagger-3">
+                <h2 class="section-title">
+                    <i class="fas fa-prayer-rug"></i>
+                    Note
+                </h2>
+                <div class="section-content">
+                    Please arrive 15 minutes early. Dress modestly. 
+                    Parking available. All are welcome.
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="dua">
+                اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ
+            </div>
+            <p style="color: #999; font-size: 0.9rem;">
+                May Allah accept our deeds and grant us Jannah. Ameen.
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Lock Screen Functionality
+        const lockScreen = document.getElementById('lockScreen');
+        const lockIcon = document.getElementById('lockIcon');
+        const mainContent = document.getElementById('mainContent');
+
+        lockIcon.addEventListener('click', function() {
+            // Unlock animation
+            lockScreen.classList.add('unlock');
+            
+            // Show main content after unlock
+            setTimeout(() => {
+                lockScreen.style.display = 'none';
+                mainContent.classList.add('show');
+                
+                // Stagger section animations
+                const sections = document.querySelectorAll('.stagger-1, .stagger-2, .stagger-3');
+                sections.forEach((section, index) => {
+                    setTimeout(() => {
+                        section.style.opacity = '1';
+                        section.style.transform = 'translateY(0)';
+                    }, index * 200);
+                });
+            }, 800);
+        });
+
+        // Smooth scrolling for mobile
+        document.addEventListener('DOMContentLoaded', function() {
+            // Preload animations
+            mainContent.style.opacity = '1';
+        });
+
+        // Add subtle parallax effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const pattern = document.querySelector('.pattern-overlay');
+            pattern.style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+    </script>
+</body>
+</html>
